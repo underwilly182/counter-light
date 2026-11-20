@@ -9,27 +9,22 @@
 	<link rel="stylesheet" type="text/css" href="./style.css" />
 	<style>
 		/* ================= HUD bêta (uniquement sur cette page) =================
-		   Style "militaire translucide" : panneaux sombres, barres néon
-		   arrondies, secteur doré lumineux. Les sélecteurs sont préfixés par
-		   body pour écraser style.css SANS impacter le vrai jeu.
-		   IMPORTANT : chaque couche reçoit un z-index EXPLICITE pour garantir
-		   l'empilement (décor < joueurs < tirs < ombres < HUD), y compris sur
-		   mobile où transform + position fixed créent des contextes d'empilement. */
-		body #game { z-index: 1; }
-		body #map { z-index: 1; }
-		body #playerContainer { z-index: 2; }
-		body #gameCanvas { z-index: 3; }
-		body #playerCanvas { z-index: 4; }
-		body #shootCanvas { z-index: 5; }
-		body #shadowCanvas { z-index: 6; }
-		body #impactContainer { z-index: 7; }
+		   #game est l'élément transformé (zoom plein écran) : il sert de
+		   référentiel. Tous les éléments du HUD passent en position:absolute
+		   pour être ancrés DANS la zone de jeu 800x500 (et plus dans la
+		   fenêtre), avec des z-index explicites au-dessus des canvas.
+		   Style "militaire translucide" : panneaux sombres floutés, barres
+		   néon arrondies, secteur doré lumineux. */
 		body #ammo-label, body #life-label, body #sector-label {
-			z-index: 20;
+			position: absolute;
+			z-index: 5;
 			background: rgba(10, 14, 18, 0.62);
 			border: 1px solid rgba(255, 255, 255, 0.22);
 			border-radius: 10px;
 			padding: 4px 12px;
 			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+			backdrop-filter: blur(3px);
+			-webkit-backdrop-filter: blur(3px);
 			color: #e8edf2;
 			text-transform: uppercase;
 			letter-spacing: 2px;
@@ -37,27 +32,29 @@
 			font-weight: bold;
 			height: auto;
 			width: auto;
+			top: 58px;
 		}
-		body #ammo-label { left: 10px; top: 70px; }
-		body #life-label { left: 688px; top: 70px; }
+		body #ammo-label { left: 10px; }
+		body #life-label { right: 10px; }
 		body #sector-label {
 			left: 50%;
 			transform: translateX(-50%);
-			top: 70px;
 			color: #ffd75e;
 			text-shadow: 0 0 8px rgba(255, 215, 94, 0.65);
 			border-color: rgba(255, 215, 94, 0.45);
 		}
 		/* Barres : fond sombre, valeur néon dégradée et lumineuse */
 		body #ammo, body #lifepoints {
-			z-index: 20;
+			position: absolute;
+			z-index: 5;
 			height: 14px;
 			border-radius: 8px;
 			overflow: hidden;
 			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+			top: 92px;
 		}
-		body #ammo { left: 10px; top: 104px; }
-		body #lifepoints { left: 688px; top: 104px; }
+		body #ammo { left: 10px; }
+		body #lifepoints { right: 10px; }
 		body #ammo::-webkit-progress-bar { background: rgba(10, 14, 18, 0.62); border-radius: 8px; box-shadow: none; }
 		body #ammo::-webkit-progress-value {
 			background: linear-gradient(90deg, #2f7bd8, #67c1ff);
@@ -76,12 +73,18 @@
 			background: linear-gradient(90deg, #c22, #ff6b6b);
 			box-shadow: 0 0 8px rgba(255, 107, 107, 0.8);
 		}
+		/* Canvas et couches du jeu : ordre explicite (décor < tirs < joueurs < ombres) */
+		body #gameCanvas { z-index: 1; }
+		body #shootCanvas { z-index: 2; }
+		body #playerCanvas { z-index: 3; }
+		body #shadowCanvas { z-index: 4; }
+		body #impactContainer { z-index: 4; }
 	</style>
 </head>
 <body data-demo oncontextmenu="return false;" style="margin: 0; overflow: hidden; background: #111;">
 	<!-- Arrêt manuel de la démo : libère le serveur (relances locales coupées) -->
-	<button id="kill-demo-btn" style="position: fixed; top: 5px; right: 5px; font-family: Courier; font-size: 14px;">Arrêter la démo</button>
-	<div id="demo-stopped-msg" style="display: none; position: fixed; top: 40px; left: 50%; transform: translateX(-50%); font-family: Courier; background: black; color: white; padding: 8px 14px; z-index: 10;">Démo arrêtée — rechargez la page pour la relancer</div>
+	<button id="kill-demo-btn" style="position: fixed; top: 5px; right: 5px; z-index: 30; font-family: Courier; font-size: 14px;">Arrêter la démo</button>
+	<div id="demo-stopped-msg" style="display: none; position: fixed; top: 40px; left: 50%; transform: translateX(-50%); font-family: Courier; background: black; color: white; padding: 8px 14px; z-index: 30;">Démo arrêtée — rechargez la page pour la relancer</div>
 
 	<!-- Écran de connexion conservé (masqué) pour la compatibilité de script.js -->
 	<div id="login-screen" style="display: none;">
