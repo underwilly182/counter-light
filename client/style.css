@@ -205,19 +205,40 @@ progress[value]#lifepoints::-webkit-progress-value {
   background-color: green;
 
     border-radius: 2px;
-    background-size: 35px 20px, 100% 100%, 100% 100%;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% - 1px),
+      rgba(0, 0, 0, 0.25) calc(100% - 1px),
+      rgba(0, 0, 0, 0.25) 100%
+    );
+    background-size: 12.5px 20px;
 }
 progress[value = "2"]#lifepoints::-webkit-progress-value  , progress[value = "1"]#lifepoints::-webkit-progress-value  {
   background-color: red;
 
     border-radius: 2px;
-    background-size: 35px 20px, 100% 100%, 100% 100%;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% - 1px),
+      rgba(0, 0, 0, 0.25) calc(100% - 1px),
+      rgba(0, 0, 0, 0.25) 100%
+    );
+    background-size: 12.5px 20px;
 }
 progress[value]#ammo::-webkit-progress-value {
   background-color: darkblue;
 
   border-radius: 2px;
-  background-size: 35px 20px, 100% 100%, 100% 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(100% - 1px),
+    rgba(0, 0, 0, 0.25) calc(100% - 1px),
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  background-size: 16.6667px 20px;
 }
 
 #reload {
