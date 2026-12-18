@@ -57,20 +57,29 @@
 		body #lifepoints { right: 10px; }
 		body #ammo::-webkit-progress-bar { background: rgba(10, 14, 18, 0.62); border-radius: 8px; box-shadow: none; }
 		body #ammo::-webkit-progress-value {
-			background: linear-gradient(90deg, #2f7bd8, #67c1ff);
+			background-image:
+				repeating-linear-gradient(to right, transparent 0, transparent calc(100% - 1px), rgba(0, 0, 0, 0.28) calc(100% - 1px), rgba(0, 0, 0, 0.28) 100%),
+				linear-gradient(90deg, #2f7bd8, #67c1ff);
+			background-size: 16.6667px 100%, 100% 100%;
 			border-radius: 8px;
 			box-shadow: 0 0 8px rgba(103, 193, 255, 0.8);
 		}
 		body #lifepoints::-webkit-progress-bar { background: rgba(10, 14, 18, 0.62); border-radius: 8px; box-shadow: none; }
 		body #lifepoints::-webkit-progress-value {
-			background: linear-gradient(90deg, #2fae4f, #7be495);
+			background-image:
+				repeating-linear-gradient(to right, transparent 0, transparent calc(100% - 1px), rgba(0, 0, 0, 0.28) calc(100% - 1px), rgba(0, 0, 0, 0.28) 100%),
+				linear-gradient(90deg, #2fae4f, #7be495);
+			background-size: 12.5px 100%, 100% 100%;
 			border-radius: 8px;
 			box-shadow: 0 0 8px rgba(123, 228, 149, 0.8);
 		}
 		/* Vie critique : passage au rouge néon (valeurs 1 et 2 PV) */
 		body #lifepoints[value="2"]::-webkit-progress-value,
 		body #lifepoints[value="1"]::-webkit-progress-value {
-			background: linear-gradient(90deg, #c22, #ff6b6b);
+			background-image:
+				repeating-linear-gradient(to right, transparent 0, transparent calc(100% - 1px), rgba(0, 0, 0, 0.28) calc(100% - 1px), rgba(0, 0, 0, 0.28) 100%),
+				linear-gradient(90deg, #c22, #ff6b6b);
+			background-size: 12.5px 100%, 100% 100%;
 			box-shadow: 0 0 8px rgba(255, 107, 107, 0.8);
 		}
 		/* Canvas et couches du jeu : ordre explicite (décor < tirs < joueurs < ombres) */
